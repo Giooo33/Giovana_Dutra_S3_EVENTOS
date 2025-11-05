@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2>{% if object %}Editar Evento{% else %}Novo Evento{% endif %}</h2>
+    <hr class="mb-4">
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="row g-3">
+            <div class="col-12">
+                <label for="{{ form.titulo.id_for_label }}" class="form-label">Título</label>
+                {{ form.titulo }}
+            </div>
+            
+            <div class="col-12">
+                <label for="{{ form.descricao.id_for_label }}" class="form-label">Descrição</label>
+                {{ form.descricao }}
+            </div>
+            
+            <div class="col-md-6">
+                <label for="{{ form.data_hora.id_for_label }}" class="form-label">Data e Hora</label>
+                {{ form.data_hora }}
+            </div>
+            
+            <div class="col-md-6">
+                <label for="{{ form.local.id_for_label }}" class="form-label">Local</label>
+                {{ form.local }}
+            </div>
+            
+            <div class="col-md-6">
+                <label for="{{ form.vagas_totais.id_for_label }}" class="form-label">Vagas Totais</label>
+                {{ form.vagas_totais }}
+            </div>
+        </div>
+        
+        {% if form.errors %}
+            <div class="alert alert-danger mt-3">
+                <strong>Por favor, corrija os erros abaixo:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+        
+        <hr class="my-4">
+        
+        <button type="submit" class="btn btn-primary btn-lg">Salvar Evento</button>
+        <a href="{% url 'evento_list' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </form>
+{% endblock %}

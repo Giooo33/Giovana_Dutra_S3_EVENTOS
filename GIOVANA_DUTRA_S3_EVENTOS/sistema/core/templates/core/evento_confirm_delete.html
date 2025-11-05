@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2>Confirmar Exclusão</h2>
+    <hr class="mb-4">
+    
+    <p class="lead">Você tem certeza que deseja excluir <strong>"{{ object }}"</strong>?</p>
+    <p>Esta ação não pode ser desfeita.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <button type="submit" class="btn btn-danger btn-lg">Sim, excluir</button>
+        
+        <a href="{% url 'evento_list' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </form>
+{% endblock %}

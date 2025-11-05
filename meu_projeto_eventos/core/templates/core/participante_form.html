@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2>{% if object %}Editar Participante{% else %}Novo Participante{% endif %}</h2>
+    <hr class="mb-4">
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="{{ form.nome.id_for_label }}" class="form-label">Nome Completo</label>
+                {{ form.nome }}
+            </div>
+            
+            <div class="col-md-6">
+                <label for="{{ form.email.id_for_label }}" class="form-label">E-mail</label>
+                {{ form.email }}
+            </div>
+            
+            <div class="col-md-6">
+                <label for="{{ form.telefone.id_for_label }}" class="form-label">Telefone (Opcional)</label>
+                {{ form.telefone }}
+            </div>
+        </div>
+
+        {% if form.errors %}
+            <div class="alert alert-danger mt-3">
+                <strong>Por favor, corrija os erros abaixo:</strong>
+                {{ form.errors }}
+            </div>
+        {% endif %}
+        
+        <hr class="my-4">
+        
+        <button type="submit" class="btn btn-primary btn-lg">Salvar Participante</button>
+        <a href="{% url 'participante_list' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </form>
+{% endblock %}

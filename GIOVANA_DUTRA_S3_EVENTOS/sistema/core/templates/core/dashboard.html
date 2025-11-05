@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+    <h2 class="mb-4">Dashboard</h2>
+    <p class="lead mb-4">
+        Bem-vindo, {{ user.first_name|default:user.username }}! 
+        Selecione uma das opções abaixo para começar.
+    </p>
+
+    <div class="row g-3">
+        
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h5 class="card-title">Eventos</h5>
+                    <p class="card-text text-muted">Cadastre, edite e visualize todas as palestras, oficinas e feiras.</p>
+                    <a href="{% url 'evento_list' %}" class="btn btn-primary mt-auto">Gerenciar Eventos</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h5 class="card-title">Participantes</h5>
+                    <p class="card-text text-muted">Adicione ou atualize os dados dos alunos e convidados.</p>
+                    <a href="{% url 'participante_list' %}" class="btn btn-primary mt-auto">Gerenciar Participantes</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h5 class="card-title">Inscrições</h5>
+                    <p class="card-text text-muted">Vincule participantes aos eventos e controle as vagas.</p>
+                    <a href="{% url 'gestao_inscricoes' %}" class="btn btn-success mt-auto">Registrar Inscrição</a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+{% endblock %}
